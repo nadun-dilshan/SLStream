@@ -110,6 +110,10 @@ const HLS_CONFIG = {
   startPosition: -1,
 }
 
+// How long a source may take to produce a playable manifest before the player
+// moves on to the channel's next source (only when it has one).
+const STARTUP_TIMEOUT_MS = 12000
+
 export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCategory, onTune, onBack }) {
   const isOnline = useOnlineStatus()
   const videoRef = useRef(null)
@@ -247,6 +251,14 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
       }, 2000)
     }
 
+    // Startup watchdog: a dead origin can sit in manifest retries for about a
+    // minute before hls.js gives up. If this channel has another source, switch
+    // to it after STARTUP_TIMEOUT_MS instead of leaving the viewer on a spinner.
+    let started = false
+    const startupTimer = window.setTimeout(() => {
+      if (mountedRef.current && !started) tryNextSource()
+    }, STARTUP_TIMEOUT_MS)
+
     const onWaiting = () => {
       if (mountedRef.current) setIsBuffering(true)
     }
@@ -254,6 +266,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
       if (mountedRef.current) setIsBuffering(true)
     }
     const onPlaying = () => {
+      started = true
       if (!mountedRef.current) return
       setIsLoading(false)
       setIsBuffering(false)
@@ -267,6 +280,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
       if (mountedRef.current) setIsPlaying(false)
     }
     const onCanPlay = () => {
+      started = true
       if (!mountedRef.current) return
       setIsLoading(false)
       if (settings.autoplay) play()
@@ -299,6 +313,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
       hls.attachMedia(video)
 
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        started = true
         if (!mountedRef.current) return
         const options = buildQualityOptions(hls.levels)
         setQualityOptions(options)
@@ -381,6 +396,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
 
     return () => {
       mountedRef.current = false
+      window.clearTimeout(startupTimer)
       window.clearTimeout(hideTimerRef.current)
       window.clearInterval(stallTimerRef.current)
       video.removeEventListener('waiting', onWaiting)
@@ -411,9 +427,14 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
 
   // Fullscreen state sync
   useEffect(() => {
-    const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    const onFullscreenChange = () =>
+      setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement))
     document.addEventListener('fullscreenchange', onFullscreenChange)
-    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange)
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange)
+      document.removeEventListener('webkitfullscreenchange', onFullscreenChange)
+    }
   }, [])
 
   // Remote-style quick tune: type a channel number, tunes after a short pause
@@ -515,10 +536,16 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
   function toggleFullscreen() {
     const shell = shellRef.current
     if (!shell) return
-    if (document.fullscreenElement) {
-      document.exitFullscreen?.()
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      ;(document.exitFullscreen || document.webkitExitFullscreen)?.call(document)
+    } else if (shell.requestFullscreen) {
+      shell.requestFullscreen()?.catch?.(() => {})
+    } else if (shell.webkitRequestFullscreen) {
+      // Older Safari / iPadOS
+      shell.webkitRequestFullscreen()
     } else {
-      shell.requestFullscreen?.()
+      // iPhone Safari cannot make an element fullscreen - only the video itself
+      videoRef.current?.webkitEnterFullscreen?.()
     }
   }
 

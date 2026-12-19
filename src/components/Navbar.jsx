@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Search, Settings, Bell } from 'lucide-react'
+import { Search, Settings } from 'lucide-react'
 import allChannels from '../lib/allChannels'
 
 const totalChannels = allChannels.length
@@ -32,14 +32,6 @@ export default function Navbar() {
           >
             <Search className="h-5 w-5 tv:h-6 tv:w-6" />
           </Link>
-          <button
-            type="button"
-            data-focusable="true"
-            aria-label="Notifications"
-            className="hidden h-9 w-9 place-items-center rounded-lg text-white/70 transition hover:bg-white/[0.10] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#e50914]/70 sm:grid tv:h-12 tv:w-12"
-          >
-            <Bell className="h-5 w-5 tv:h-6 tv:w-6" />
-          </button>
           <Link
             to="/settings"
             data-focusable="true"
