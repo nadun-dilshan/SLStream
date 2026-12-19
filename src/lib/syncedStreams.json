@@ -1,11 +1,12 @@
 {
-  "syncedAt": "2026-12-19T09:15:45.957Z",
+  "syncedAt": "2026-12-19T16:51:08.600Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
     ],
     "ACCDigitalNetwork.us@SD": [
-      "https://d53csymoczzde.cloudfront.net/ACC_Digital_Network.m3u8"
+      "https://d53csymoczzde.cloudfront.net/ACC_Digital_Network.m3u8",
+      "https://amg01258-raycom-amg01258c6-vizio-us-2847.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-accdigitalnetworkroku-vizious/playlist.m3u8"
     ],
     "AfricanewsEnglish.fr@SD": [
       "https://mumbai-edge.smartplaytv.in/AfricaNews/index.m3u8"
@@ -41,6 +42,9 @@
       "https://dash4.antik.sk/live/test_euronews/playlist.m3u8",
       "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8"
     ],
+    "FUELTV.pt@US": [
+      "https://amg01074-fueltv-amg01074c1-firetv-us-3150.playouts.now.amagi.tv/playlist.m3u8"
+    ],
     "France24.fr@English": [
       "https://freem3u.xyz/api/live/play.m3u8?vid=96",
       "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8"
@@ -60,9 +64,15 @@
       "https://d1m1xk35ma8qfl.cloudfront.net/master.m3u8",
       "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8"
     ],
+    "PGATour.us@SD": [
+      "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8"
+    ],
     "Pac12Insider.us@SD": [
       "https://pac12-roku-us.amagi.tv/playlist.m3u8",
       "https://pac12-samsungus.amagi.tv/playlist.m3u8"
+    ],
+    "REVNAction.us@SD": [
+      "https://freecast-lukentvlive.vgcdn.net/out/v1/a4f31f297fc5440f814bd2cffd77e689/index.m3u8"
     ],
     "RacerSelect.us@SD": [
       "https://d85qrcmltdfp8.cloudfront.net/MAVTV_Select.m3u8",
@@ -82,15 +92,16 @@
       "https://hls01ns.antenaplay.ro/hls/tvr-sport-hd/index.m3u8"
     ],
     "TraceSportStars.fr@HD": [
-      "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8"
+      "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8",
+      "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8"
     ],
     "WION.in@SD": [
       "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
       "https://d7x8z4yuq42qn.cloudfront.net/index_2.m3u8"
     ],
     "beINSPORTSXTRA.us@SD": [
-      "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
-      "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
+      "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+      "https://bein-xtra-xumo.amagi.tv/playlist.m3u8"
     ]
   }
 }
