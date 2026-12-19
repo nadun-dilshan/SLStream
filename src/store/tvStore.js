@@ -25,6 +25,8 @@ export const useTvStore = create(
         streamQuality: 'auto',
         reducedMotion: false,
         adultContentEnabled: false,
+        // Channels with no working source are hidden while browsing
+        showOfflineChannels: false,
       },
       setCurrentChannel: (channel) => {
         if (!channel?.id) return

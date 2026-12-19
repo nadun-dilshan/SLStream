@@ -44,16 +44,20 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//, /\.m3u8$/, /\.ts$/],
         runtimeCaching: [
           {
-            // Cache channel logos (remote images) with network-first, fall back to cache
+            // Channel logos (remote images): show the cached copy immediately and
+            // refresh it in the background. Network-first made every visit wait
+            // on hundreds of third-party image hosts before painting a logo.
             urlPattern: /^https?:\/\/.*\.(png|jpg|jpeg|svg|webp|gif)(\?.*)?$/i,
-            handler: 'NetworkFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'channel-logos',
               expiration: {
-                maxEntries: 200,
-                maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
+                maxEntries: 300,
+                maxAgeSeconds: 60 * 60 * 24 * 14, // 14 days
+                purgeOnQuotaError: true,
               },
-              networkTimeoutSeconds: 5,
+              // Cross-origin <img> responses are opaque (status 0)
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],
@@ -71,7 +75,20 @@ export default defineConfig({
          * Only split unrelated heavy vendor libs (hls.js, framer-motion, etc.).
          */
         manualChunks(id) {
+          // Channel catalog + nightly health status change every day. Keeping
+          // them in their own chunk means the daily deploy only invalidates
+          // this file, not React and the rest of the app code.
+          if (id.includes('/src/lib/multipleChannelData') || id.includes('/src/lib/streamStatus')) {
+            return 'channels'
+          }
+
           if (!id.includes('node_modules')) return
+
+          // React runtime + router: one long-lived vendor chunk (react and
+          // react-dom stay together, see note above)
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) {
+            return 'vendor'
+          }
 
           // hls.js is ~500 kB - isolate so it only loads on the Player page
           if (id.includes('hls.js')) return 'player'

@@ -222,6 +222,13 @@ export default function Settings() {
         <section className="space-y-2">
           <SectionTitle icon={Eye} label="Content Filters" />
           <SettingRow
+            id="showOffline"
+            title="Show offline channels"
+            description="Also list channels whose streams failed the nightly check. They may not play."
+            checked={Boolean(settings.showOfflineChannels)}
+            onChange={(showOfflineChannels) => updateSettings({ showOfflineChannels })}
+          />
+          <SettingRow
             id="adultContent"
             title="Enable 18+ Adult Content"
             description="Show adult channels. Requires age confirmation. Saved locally."

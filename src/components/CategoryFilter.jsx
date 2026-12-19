@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom'
 import { allCategories, channelsByCategory } from '../lib/allChannels'
-import { useTvStore } from '../store/tvStore'
+import { useChannelFilter } from '../lib/visibility'
 
 export default function CategoryFilter({ compact = false, channels }) {
-  const adultEnabled = useTvStore((state) => state.settings.adultContentEnabled)
+  const isVisible = useChannelFilter()
 
   // If a custom channel list is passed, derive unique categories from it.
   // Otherwise use the pre-built allCategories list (no runtime computation).
@@ -11,13 +11,9 @@ export default function CategoryFilter({ compact = false, channels }) {
     ? Array.from(new Set(channels.map((ch) => ch.category).filter(Boolean))).sort()
     : allCategories
 
-  // Filter out XXX category if adult content is disabled
-  const visibleCategories = adultEnabled
-    ? categories
-    : categories.filter((c) => {
-        const list = channelsByCategory.get(c)
-        return list?.some((ch) => !ch.isAdult)
-      })
+  // Only categories that still have something to watch (hides XXX when 18+ is
+  // off, and categories whose channels are all offline)
+  const visibleCategories = categories.filter((c) => channelsByCategory.get(c)?.some(isVisible))
 
   const pillClass = (isActive) =>
     [

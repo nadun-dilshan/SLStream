@@ -5437,6 +5437,17 @@ const SRI_LANKA_TV = {
             "tvgName": "Talent TV (720p)",
             "tvgLogo": "https://talenttv.lk/logo-footer.png",
             "groupTitle": "Sports",
+            "url": "https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8",
+            "qualities": [],
+            "latencyMs": 983
+        },
+        {
+            "duration": -1,
+            "title": "Talent TV (720p)",
+            "tvgId": "TalentTV.lk@HD",
+            "tvgName": "Talent TV (720p)",
+            "tvgLogo": "https://talenttv.lk/logo-footer.png",
+            "groupTitle": "Sports",
             "url": "http://live.talenttv.lk:8080/hls/x8kd5n3tm8e8lsv/index.m3u8",
             "qualities": [],
             "latencyMs": 983
@@ -5783,23 +5794,23 @@ const SLSTREAM_LANKA = {
         { "duration": -1, "title": "Citi Hitz (720p)", "tvgId": "CitiHitz.lk@SD", "tvgName": "Citi Hitz", "tvgLogo": "https://i.imgur.com/EuYpCRF.png", "groupTitle": "Music", "url": "https://mini.allinonereborn.fun/tata.php?id=11590", "qualities": [720] },
         { "duration": -1, "title": "Hi TV (576p)", "tvgId": "HiTV.lk@SD", "tvgName": "Hi TV", "tvgLogo": "", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11596", "qualities": [576] },
         { "duration": -1, "title": "ITN (720p)", "tvgId": "ITN.lk@SD", "tvgName": "ITN", "tvgLogo": "https://i.imgur.com/NLu3guG.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11597", "qualities": [720] },
-        { "duration": -1, "title": "Jaya TV (480p)", "tvgId": "JayaTV.lk@SD", "tvgName": "Jaya TV", "tvgLogo": "https://i.imgur.com/J8NA1i9.jpeg", "groupTitle": "Religion", "url": "https://edge3-moblive.yuppcdn.net/drm/smil:jayamagatvdrm.smil/index.m3u8", "qualities": [480] },
+        { "duration": -1, "title": "Jaya TV (720p)", "tvgId": "JayaTV.lk@SD", "tvgName": "Jaya TV", "tvgLogo": "https://i.imgur.com/J8NA1i9.jpeg", "groupTitle": "Religion", "url": "https://live.jayatv.lk/hls/stream.m3u8", "qualities": [720] },
         { "duration": -1, "title": "Monara TV (720p)", "tvgId": "MonaraTV.lk@SD", "tvgName": "Monara TV", "tvgLogo": "https://i.imgur.com/EB99mzR.png", "groupTitle": "Entertainment", "url": "https://jk3lz8xklw79-hls-live.5centscdn.com/lpl/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8", "qualities": [720] },
         { "duration": -1, "title": "National Geographic HD (576p)", "tvgId": "NationalGeographic.in@HD", "tvgName": "National Geographic HD", "tvgLogo": "https://dtil.tmsimg.com/assets/s143574_ld_h15_aa.png?lock=720x540", "groupTitle": "Documentary", "url": "http://149.71.34.166:8002/play/a013/index.m3u8", "qualities": [576] },
         { "duration": -1, "title": "Nat Geo Wild HD (1080p)", "tvgId": "NationalGeographicWild.in@HD", "tvgName": "Nat Geo Wild HD", "tvgLogo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NAT_GEO_WILD/images/LOGO_HD/image.png", "groupTitle": "Documentary", "url": "http://149.71.34.166:8002/play/a012/index.m3u8", "qualities": [1080] },
         { "duration": -1, "title": "NDTV Lanka (1080p)", "tvgId": "NDTVLANKA.lk@SD", "tvgName": "NDTV Lanka", "tvgLogo": "https://i.imgur.com/5cyTVRJ.png", "groupTitle": "News", "url": "https://g4wlkqqwl23a-hls-live.5centscdn.com/NDTVLANKA/1ff5fa54d14c3ff6c6bd3918bbb7db5d.sdp/playlist.m3u8", "qualities": [1080] },
         { "duration": -1, "title": "Ridee TV (576p)", "tvgId": "RideeTV.lk@SD", "tvgName": "Ridee TV", "tvgLogo": "https://i.imgur.com/HZLITjX.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11602", "qualities": [576] },
-        { "duration": -1, "title": "Rupavahini (720p)", "tvgId": "Rupavahini.lk@SD", "tvgName": "Rupavahini", "tvgLogo": "https://i.imgur.com/vgHTfR0.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11611", "qualities": [720] },
-        { "duration": -1, "title": "Shakthi TV (720p)", "tvgId": "ShakthiTV.lk@SD", "tvgName": "Shakthi TV", "tvgLogo": "https://i.imgur.com/RX6IwK8.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11612", "qualities": [720] },
-        { "duration": -1, "title": "Shraddha TV (480p)", "tvgId": "ShraddhaTV.lk@SD", "tvgName": "Shraddha TV", "tvgLogo": "https://i.imgur.com/sZ3fEMi.png", "groupTitle": "Religion", "url": "https://edge3-moblive.yuppcdn.net/drm1/smil:shraddhatvdrm.smil/index.m3u8", "qualities": [480] },
+        { "duration": -1, "title": "Rupavahini (720p)", "tvgId": "Rupavahini.lk@SD", "tvgName": "Rupavahini", "tvgLogo": "https://i.imgur.com/vgHTfR0.png", "groupTitle": "Entertainment", "url": "https://rpn.bozztv.com/slrclive/slrc/slrclive/index.m3u8", "qualities": [720] },
+        { "duration": -1, "title": "Shakthi TV (720p)", "tvgId": "ShakthiTV.lk@SD", "tvgName": "Shakthi TV", "tvgLogo": "https://i.imgur.com/RX6IwK8.png", "groupTitle": "Entertainment", "url": "https://mumbai-edge.smartplaytv.in/ShakthiTV/index.m3u8", "qualities": [720] },
+        { "duration": -1, "title": "Shraddha TV", "tvgId": "ShraddhaTV.lk@SD", "tvgName": "Shraddha TV", "tvgLogo": "https://i.imgur.com/sZ3fEMi.png", "groupTitle": "Religion", "youtube": "UC1WREaxq8LRhdOOmzSFg2pA" },
         { "duration": -1, "title": "Sirasa TV (720p)", "tvgId": "SirasaTV.lk@SD", "tvgName": "Sirasa TV", "tvgLogo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sirasa_TV_Logo.png/500px-Sirasa_TV_Logo.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11614", "qualities": [720] },
         { "duration": -1, "title": "Star Tamil Television (360p)", "tvgId": "StarTamilTelevision.lk@SD", "tvgName": "Star Tamil Television", "tvgLogo": "https://i.imgur.com/fjHcr9z.jpg", "groupTitle": "Movies", "url": "https://edge4-moblive.yuppcdn.net/trans1sd/smil:strtml19.smil/playlist.m3u8?dvr=", "qualities": [360] },
-        { "duration": -1, "title": "The Buddhist (480p)", "tvgId": "TheBuddhist.lk@SD", "tvgName": "The Buddhist", "tvgLogo": "https://i.imgur.com/DUzOKWM.png", "groupTitle": "Religion", "url": "https://edge3-moblive.yuppcdn.net/drm1/smil:thebuddhistdrm.smil/index.m3u8", "qualities": [480] },
+        { "duration": -1, "title": "The Buddhist", "tvgId": "TheBuddhist.lk@SD", "tvgName": "The Buddhist", "tvgLogo": "https://i.imgur.com/DUzOKWM.png", "groupTitle": "Religion", "youtube": "UC37lrcLuvJmWDoooxwiPXXA" },
         { "duration": -1, "title": "TV 1 (720p)", "tvgId": "TV1.lk@SD", "tvgName": "TV 1", "tvgLogo": "https://i.imgur.com/QShk1BV.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11606", "qualities": [720] },
         { "duration": -1, "title": "TV Derana (720p)", "tvgId": "TVDerana.lk@SD", "tvgName": "TV Derana", "tvgLogo": "https://i.imgur.com/vToOI2s.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11607", "qualities": [720] },
         { "duration": -1, "title": "TV Didula (576p)", "tvgId": "TVDidula.lk@SD", "tvgName": "TV Didula", "tvgLogo": "https://i.imgur.com/RANo5pt.png", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11608", "qualities": [576] },
         { "duration": -1, "title": "Vasantham TV (720p)", "tvgId": "VasanthamTV.lk@SD", "tvgName": "Vasantham TV", "tvgLogo": "https://upload.wikimedia.org/wikipedia/en/1/18/Vasanthamtv_channel.jpg", "groupTitle": "Entertainment", "url": "https://mini.allinonereborn.fun/tata.php?id=11610", "qualities": [720] },
-        { "duration": -1, "title": "Verbum TV (1080p)", "tvgId": "VerbumTV.lk@SD", "tvgName": "Verbum TV", "tvgLogo": "https://i.imgur.com/YEKEaB4.png", "groupTitle": "Religion", "url": "https://samson.streamerr.co:8081/verbumtv/index.m3u8", "qualities": [1080] }
+        { "duration": -1, "title": "Verbum TV (1080p)", "tvgId": "VerbumTV.lk@SD", "tvgName": "Verbum TV", "tvgLogo": "https://i.imgur.com/YEKEaB4.png", "groupTitle": "Religion", "url": "https://video-eu1.streamerr.co/hls/scb80244b91/live.m3u8", "qualities": [1080] }
     ]
 };
 

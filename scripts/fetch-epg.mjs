@@ -52,9 +52,13 @@ const decode = (s) =>
     .replaceAll('&quot;', '"')
     .replaceAll('&apos;', "'")
 
+/** Read one attribute out of a tag's attribute string, whatever its position. */
+const attr = (attrs, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(attrs)?.[1] ?? null
+
 async function fetchXml(url) {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 30000)
+  // Guide files run to several MB - 30s was not enough on a slow link
+  const timer = setTimeout(() => controller.abort(), 90000)
   try {
     const res = await fetch(url, { signal: controller.signal })
     if (!res.ok) return null
@@ -93,19 +97,21 @@ for (const url of SOURCES) {
     idToName.set(m[1], decode(m[2]).trim())
   }
 
-  for (const m of xml.matchAll(
-    /<programme[^>]*start="([^"]+)"[^>]*stop="([^"]+)"[^>]*channel="([^"]+)"[^>]*>[\s\S]*?<title[^>]*>([^<]+)<\/title>/g,
-  )) {
-    const start = parseXmltvTime(m[1])
-    const stop = parseXmltvTime(m[2])
-    if (!start || !stop || stop < WINDOW_START || start > WINDOW_END) continue
+  // Attributes are read individually: XMLTV feeds do not agree on their
+  // order (some put channel= first, others start=/stop= first).
+  for (const m of xml.matchAll(/<programme\b([^>]*)>[\s\S]*?<title[^>]*>([^<]+)<\/title>/g)) {
+    const attrs = m[1]
+    const start = parseXmltvTime(attr(attrs, 'start') || '')
+    const stop = parseXmltvTime(attr(attrs, 'stop') || '')
+    const channelId = attr(attrs, 'channel')
+    if (!start || !stop || !channelId || stop < WINDOW_START || start > WINDOW_END) continue
 
-    const name = idToName.get(m[3]) || m[3]
+    const name = idToName.get(channelId) || channelId
     const key = norm(name)
     if (!key || !wantedKeys.has(key)) continue
 
     channels[key] ||= []
-    channels[key].push({ s: start, e: stop, t: decode(m[4]).trim() })
+    channels[key].push({ s: start, e: stop, t: decode(m[2]).trim() })
     programmeCount++
   }
 }

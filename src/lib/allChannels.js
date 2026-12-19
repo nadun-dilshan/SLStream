@@ -1,5 +1,6 @@
 import { CODE_CLOUD_BD, MRGIFY_TV, PRIATES_TV, AKASH_TV, DEKHO_PRIME, ADULT_IPTV, SPORTS_PLUS, SRI_LANKA_TV, ENGLISH_TV, SLSTREAM_LANKA, WORLD_NEWS } from './multipleChannelData'
 import streamStatus from './streamStatus.json'
+import syncedStreams from './syncedStreams.json'
 
 // ─── Category normalisation ───────────────────────────────────────────────────
 
@@ -49,10 +50,11 @@ function slugify(text) {
 
 /**
  * Converts a source's data array into normalised channel objects.
- * Fields: id, name, category, logo, url, isAdult, sourceSlug, sourceName, _search
+ * Fields: id, name, category, logo, url, youtubeId, isAdult, sourceSlug, sourceName, _search
  */
 function normalizeSource(source) {
   if (!source || !Array.isArray(source.data)) return []
+  const isIptvOrg = String(source.source || '').includes('iptv-org/iptv')
   return source.data.map((item) => {
     const name = item.tvgName || item.title || 'Unknown'
     const category = normalizeCategory(item.groupTitle)
@@ -63,6 +65,10 @@ function normalizeSource(source) {
       category,
       logo: item.tvgLogo || null,
       url: item.url || '',
+      // Channels can also (or only) be an official YouTube live stream
+      youtubeId: item.youtube || null,
+      // Extra sources found by scripts/sync-streams.mjs for this tvgId
+      _synced: [...((isIptvOrg && syncedStreams.streams?.[item.tvgId]) || [])],
       isAdult: source.isAdult === true,
       sourceSlug: source.slug,
       sourceName,
@@ -100,16 +106,19 @@ const byNameKey = new Map()
 const allChannels = []
 
 for (const ch of rawChannels) {
-  if (!ch.url) continue
-  if (seenUrls.has(ch.url)) continue
+  if (!ch.url && !ch.youtubeId) continue
+  if (ch.url) {
+    if (seenUrls.has(ch.url)) continue
+    seenUrls.add(ch.url)
+  }
 
-  seenUrls.add(ch.url)
-
-  // Same channel from another source → keep as an alternate (failover) URL
+  // Same channel from another source → keep as an alternate (failover) source
   const key = nameKey(ch)
   const existing = byNameKey.get(key)
   if (existing) {
-    existing.altUrls.push(ch.url)
+    if (ch.url) existing.altUrls.push(ch.url)
+    existing.youtubeId ||= ch.youtubeId
+    existing._synced.push(...ch._synced)
     continue
   }
 
@@ -145,10 +154,33 @@ export const channelByNumber = new Map(allChannels.map((ch) => [ch.number, ch]))
 // ─── Stream health (from nightly GitHub Action → streamStatus.json) ──────────
 
 const deadUrls = new Set(streamStatus.deadUrls || [])
+const httpOnlyUrls = new Set(streamStatus.httpOnlyUrls || [])
+const offlineYoutubeIds = new Set(streamStatus.offlineYoutubeIds || [])
+
+// Browsers block plain-HTTP media on an HTTPS page, so a stream that only
+// answers over http:// is as good as dead there (it still works when the app
+// itself is served over plain HTTP, e.g. on a LAN).
+const onHttps = typeof window !== 'undefined' && window.location.protocol === 'https:'
+const isDeadUrl = (url) => deadUrls.has(url) || (onHttps && httpOnlyUrls.has(url))
+
 for (const ch of allChannels) {
-  // Only offline when the primary AND every alternate URL are dead
-  ch.maybeOffline = deadUrls.has(ch.url) && ch.altUrls.every((u) => deadUrls.has(u))
+  // Extra sources from the nightly iptv-org sync become failover URLs
+  const urls = [...new Set([ch.url, ...ch.altUrls, ...ch._synced].filter(Boolean))]
+  delete ch._synced
+
+  // Working sources first, so the player does not start on a known-dead URL
+  const ordered = [...urls.filter((u) => !isDeadUrl(u)), ...urls.filter(isDeadUrl)]
+  ch.url = ordered[0] || ''
+  ch.altUrls = ordered.slice(1)
+
+  /** No HLS source is expected to work (also true for YouTube-only channels). */
+  ch.hlsOffline = urls.every(isDeadUrl)
+  // Offline only when every source is down: all HLS URLs and the YouTube stream
+  ch.maybeOffline = ch.hlsOffline && (!ch.youtubeId || offlineYoutubeIds.has(ch.youtubeId))
 }
+
+/** Channels with at least one working source (18+ excluded) - the number shown in the UI. */
+export const liveCount = allChannels.filter((ch) => !ch.isAdult && !ch.maybeOffline).length
 
 /** Sort helper: healthy channels first, then A→Z by name. */
 function byHealthThenName(a, b) {

@@ -18,7 +18,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Sync extra sources from the iptv-org index
+        # Keeps the previous file (and exits non-zero) when the index or the
+        # network is unavailable.
+        continue-on-error: true
+        run: node scripts/sync-streams.mjs
+
       - name: Probe all stream URLs
+        # Exits non-zero (keeping the previous status file) when the runner's
+        # own network is broken. The step is flagged in the run, but the EPG
+        # refresh below still happens.
+        continue-on-error: true
         run: node scripts/check-streams.mjs
 
       - name: Fetch EPG data (best effort)
@@ -28,6 +38,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/lib/streamStatus.json public/epg.json
+          git add src/lib/streamStatus.json src/lib/syncedStreams.json public/epg.json
           git diff --cached --quiet || git commit -m "chore: nightly stream health + EPG refresh"
           git push
