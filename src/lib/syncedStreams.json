@@ -1,0 +1,96 @@
+{
+  "syncedAt": "2026-12-19T09:15:45.957Z",
+  "streams": {
+    "ABCNews.au@Sydney": [
+      "https://c.mjh.nz/abc-news.m3u8"
+    ],
+    "ACCDigitalNetwork.us@SD": [
+      "https://d53csymoczzde.cloudfront.net/ACC_Digital_Network.m3u8"
+    ],
+    "AfricanewsEnglish.fr@SD": [
+      "https://mumbai-edge.smartplaytv.in/AfricaNews/index.m3u8"
+    ],
+    "AlJazeera.qa@English": [
+      "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8",
+      "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"
+    ],
+    "ArirangTV.kr@SD": [
+      "https://freem3u.xyz/api/live/play.m3u8?vid=111",
+      "https://dash3.antik.sk/live/test_arirang/playlist.m3u8"
+    ],
+    "CBSNews247.us@SD": [
+      "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8",
+      "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
+    ],
+    "CBSNewsMiami.us@SD": [
+      "https://lineup.cbsivideo.com/playout/8796731e-7ce7-4bcf-bb04-41ef5a969c62/master.m3u8"
+    ],
+    "CricketGold.au@SD": [
+      "https://streams2.sofast.tv/scheduler/scheduleMaster/418.m3u8",
+      "https://d382r3rgbxdixq.cloudfront.net/scheduler/scheduleMaster/418.m3u8"
+    ],
+    "DDSports.in@SD": [
+      "https://mumbai-edge.smartplaytv.in/DDSportsHD/index.m3u8",
+      "https://cdn.pishow.tv/ott/live/1161/master.m3u8"
+    ],
+    "DW.de@English": [
+      "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+      "https://freem3u.xyz/api/live/play.m3u8?vid=109"
+    ],
+    "EuronewsEnglish.fr@SD": [
+      "https://dash4.antik.sk/live/test_euronews/playlist.m3u8",
+      "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8"
+    ],
+    "France24.fr@English": [
+      "https://freem3u.xyz/api/live/play.m3u8?vid=96",
+      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8"
+    ],
+    "FuboSportsNetwork.us@SD": [
+      "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8"
+    ],
+    "GBNews.uk@SD": [
+      "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8",
+      "https://amg01076-lightningintern-gbnewsse-samsungse-q7qjc.amagi.tv/playlist/amg01076-lightningintern-gbnewsse-samsungse/playlist.m3u8"
+    ],
+    "NBCNewsNOW.us@SD": [
+      "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+      "https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8"
+    ],
+    "NBCSportsNOW.us@SD": [
+      "https://d1m1xk35ma8qfl.cloudfront.net/master.m3u8",
+      "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8"
+    ],
+    "Pac12Insider.us@SD": [
+      "https://pac12-roku-us.amagi.tv/playlist.m3u8",
+      "https://pac12-samsungus.amagi.tv/playlist.m3u8"
+    ],
+    "RacerSelect.us@SD": [
+      "https://d85qrcmltdfp8.cloudfront.net/MAVTV_Select.m3u8",
+      "https://amg00378-maverickenterta-mavtv-vizious-y216k.amagi.tv/playlist/amg00378-maverickenterta-mavtv-vizious/playlist.m3u8"
+    ],
+    "RedBullTV.at@SD": [
+      "https://shls-live-enc.edgenextcdn.net/out/v1/ad35123d4ad041068bce26ae67ee3180/index.m3u8"
+    ],
+    "SwerveSports.us@SD": [
+      "https://a-cdn.klowdtv.com/live3/swervewomenssports_720p/playlist.m3u8"
+    ],
+    "TRTWorld.tr@SD": [
+      "https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8",
+      "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8"
+    ],
+    "TVRSport.ro@SD": [
+      "https://hls01ns.antenaplay.ro/hls/tvr-sport-hd/index.m3u8"
+    ],
+    "TraceSportStars.fr@HD": [
+      "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8"
+    ],
+    "WION.in@SD": [
+      "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
+      "https://d7x8z4yuq42qn.cloudfront.net/index_2.m3u8"
+    ],
+    "beINSPORTSXTRA.us@SD": [
+      "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
+      "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
+    ]
+  }
+}

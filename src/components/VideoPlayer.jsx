@@ -114,7 +114,7 @@ const HLS_CONFIG = {
 // moves on to the channel's next source (only when it has one).
 const STARTUP_TIMEOUT_MS = 12000
 
-export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCategory, onTune, onBack }) {
+export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCategory, onTune, onBack, onExhausted }) {
   const isOnline = useOnlineStatus()
   const videoRef = useRef(null)
   const shellRef = useRef(null)
@@ -123,6 +123,13 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
   const hideTimerRef = useRef(null)
   const stallTimerRef = useRef(null)
   const mountedRef = useRef(true)
+  // Called when every HLS source has failed; returns true if the parent takes
+  // over (e.g. switches to the channel's YouTube stream). Kept in a ref so a
+  // new callback identity does not restart the stream.
+  const onExhaustedRef = useRef(onExhausted)
+  useEffect(() => {
+    onExhaustedRef.current = onExhausted
+  }, [onExhausted])
   const settings = useTvStore((state) => state.settings)
   const updateSettings = useTvStore((state) => state.updateSettings)
   const markOffline = useTvStore((state) => state.markOffline)
@@ -292,6 +299,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
     const onError = () => {
       if (!mountedRef.current) return
       if (tryNextSource()) return
+      if (onExhaustedRef.current?.()) return
       setError('This stream is temporarily unavailable.')
       setIsLoading(false)
       setIsBuffering(false)
@@ -378,6 +386,7 @@ export default function VideoPlayer({ channel, onNext, onPrevious, onNextInCateg
 
         // Silently fail over to an alternate source before surfacing an error
         if (tryNextSource()) return
+        if (onExhaustedRef.current?.()) return
 
         setError('Live stream connection failed. Try reconnecting.')
         setIsLoading(false)

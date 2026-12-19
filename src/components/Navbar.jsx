@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Search, Settings } from 'lucide-react'
-import allChannels from '../lib/allChannels'
-
-const totalChannels = allChannels.length
+import { liveCount } from '../lib/allChannels'
 
 export default function Navbar() {
   return (
@@ -18,7 +16,7 @@ export default function Navbar() {
             SLStream
           </span>
           <span className="hidden rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white/50 sm:block tv:text-xs">
-            {totalChannels} Live
+            {liveCount} Live
           </span>
         </Link>
 

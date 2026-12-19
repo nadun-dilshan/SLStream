@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Home, ShieldAlert } from 'lucide-react'
 import allChannels, { channelIndex, channelsByCategory, channelByNumber } from '../lib/allChannels'
 import VideoPlayer from '../components/VideoPlayer'
+import YouTubePlayer from '../components/YouTubePlayer'
 import { useTvStore } from '../store/tvStore'
 import Seo from '../components/Seo'
 
@@ -14,6 +15,8 @@ export default function Player() {
   const navigate = useNavigate()
   const setCurrentChannel = useTvStore((state) => state.setCurrentChannel)
   const adultEnabled = useTvStore((state) => state.settings.adultContentEnabled)
+  // Channel whose HLS sources all failed this session - it falls back to YouTube
+  const [hlsFailedId, setHlsFailedId] = useState(null)
 
   // O(1) Map lookup instead of O(n) findIndex + array access
   const channel = channelIndex.get(id) ?? null
@@ -108,6 +111,10 @@ export default function Player() {
     goNext()
   }
 
+  // YouTube is the main player when the channel has no working HLS source,
+  // and the fallback when its HLS sources fail while watching.
+  const useYoutube = Boolean(channel.youtubeId) && (channel.hlsOffline || hlsFailedId === channel.id)
+
   return (
     <div className="relative min-h-screen bg-black">
       <Seo
@@ -116,17 +123,29 @@ export default function Player() {
         image={channel.logo || '/favicon.svg'}
         type="video.other"
       />
-      <VideoPlayer
-        channel={channel}
-        onNext={goNext}
-        onPrevious={goPrevious}
-        onNextInCategory={goNextInCategory}
-        onTune={(number) => {
-          const target = channelByNumber.get(number)
-          if (target && isAllowed(target)) navigate(`/live/${target.id}`)
-        }}
-        onBack={() => navigate(-1)}
-      />
+      {useYoutube ? (
+        <YouTubePlayer channel={channel} onNext={goNext} onPrevious={goPrevious} onBack={() => navigate(-1)} />
+      ) : (
+        <VideoPlayer
+          channel={channel}
+          onExhausted={
+            channel.youtubeId
+              ? () => {
+                  setHlsFailedId(channel.id)
+                  return true
+                }
+              : undefined
+          }
+          onNext={goNext}
+          onPrevious={goPrevious}
+          onNextInCategory={goNextInCategory}
+          onTune={(number) => {
+            const target = channelByNumber.get(number)
+            if (target && isAllowed(target)) navigate(`/live/${target.id}`)
+          }}
+          onBack={() => navigate(-1)}
+        />
+      )}
     </div>
   )
 }

@@ -1,85 +1,34 @@
 /**
  * Nightly stream health check.
- * Probes every channel URL and writes src/lib/streamStatus.json with the
- * list of dead URLs. The app badges those channels as "Offline" and sinks
- * them to the end of category lists.
+ * Probes every channel URL and writes src/lib/streamStatus.json:
+ *
+ *   deadUrls          - no playable HLS playlist at this URL
+ *   httpOnlyUrls      - alive over http:// but not over https://. The site is
+ *                       served over HTTPS, where browsers block plain-HTTP
+ *                       media, so these cannot play there.
+ *   offlineYoutubeIds - YouTube channels that are not live right now
+ *
+ * The app hides channels with no working source (see src/lib/allChannels.js).
  *
  * Run: node scripts/check-streams.mjs
  */
 import { writeFileSync } from 'node:fs'
 import * as sources from '../src/lib/multipleChannelData.js'
+import { mapPool, probePlaylist, youtubeIsLive } from './lib/probe.mjs'
 
-const TIMEOUT_MS = 10000
 const CONCURRENCY = 12
-const RETRY_DELAY_MS = 2000
 const MAX_DEAD_RATIO = 0.85
 
-const urls = [
-  ...new Set(
-    Object.values(sources)
-      .flatMap((s) => (Array.isArray(s?.data) ? s.data : []))
-      .map((ch) => ch.url)
-      .filter(Boolean),
-  ),
-]
+const entries = Object.values(sources).flatMap((s) => (Array.isArray(s?.data) ? s.data : []))
+const urls = [...new Set(entries.map((ch) => ch.url).filter(Boolean))]
+const youtubeIds = [...new Set(entries.map((ch) => ch.youtube).filter(Boolean))]
 
-/**
- * One attempt. "ok" means the server answered 2xx AND the body is an HLS
- * playlist - many dead streams answer 200 with an HTML error or parking page.
- * "retry" is set for failures that are often transient (timeouts, resets, 5xx).
- */
-async function attempt(url) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    // GET (not HEAD) - many HLS origins reject HEAD.
-    const res = await fetch(url, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: { 'user-agent': 'Mozilla/5.0 (SLStream health check)' },
-    })
-    if (!res.ok) {
-      res.body?.cancel?.().catch(() => {})
-      return { ok: false, retry: res.status >= 500 || res.status === 429 }
-    }
-    // Only the first chunk is needed to recognise a playlist
-    const reader = res.body?.getReader()
-    const { value } = reader ? await reader.read() : {}
-    reader?.cancel().catch(() => {})
-    const head = value ? new TextDecoder().decode(value.subarray(0, 2048)) : ''
-    return { ok: head.includes('#EXTM3U'), retry: false }
-  } catch {
-    return { ok: false, retry: true }
-  } finally {
-    clearTimeout(timer)
-  }
+const progress = (done, total) => {
+  if (done % 25 === 0 || done === total) console.log(`checked ${done}/${total}`)
 }
 
-/** A stream is only reported dead after a second try - one blip is not an outage. */
-async function probe(url) {
-  const first = await attempt(url)
-  if (first.ok || !first.retry) return first.ok
-  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS))
-  return (await attempt(url)).ok
-}
-
-const dead = []
-let done = 0
-let next = 0
-
-// Worker pool: a slow URL holds one slot instead of stalling a whole batch
-await Promise.all(
-  Array.from({ length: CONCURRENCY }, async () => {
-    while (next < urls.length) {
-      const url = urls[next++]
-      if (!(await probe(url))) dead.push(url)
-      done++
-      if (done % 25 === 0 || done === urls.length) {
-        console.log(`checked ${done}/${urls.length} (${dead.length} dead)`)
-      }
-    }
-  }),
-)
+const alive = await mapPool(urls, CONCURRENCY, async (url) => (await probePlaylist(url)).ok, progress)
+const dead = urls.filter((_, i) => !alive[i])
 
 // If nearly everything looks dead, the problem is this machine's network, not
 // the streams. Keep the previous status file instead of marking the whole
@@ -91,14 +40,33 @@ if (urls.length > 20 && dead.length / urls.length > MAX_DEAD_RATIO) {
   process.exit(1)
 }
 
+// Plain-HTTP streams that are alive: can the same stream be reached over HTTPS?
+// (The player upgrades http:// to https:// when the page itself is HTTPS.)
+const httpAlive = urls.filter((url, i) => alive[i] && url.startsWith('http://'))
+const httpsOk = await mapPool(
+  httpAlive,
+  CONCURRENCY,
+  async (url) => (await probePlaylist('https://' + url.slice(7))).ok,
+)
+const httpOnly = httpAlive.filter((_, i) => !httpsOk[i])
+
+// YouTube channels: only a definite "not live" counts as offline
+const youtubeLive = await mapPool(youtubeIds, 3, youtubeIsLive)
+const offlineYoutube = youtubeIds.filter((_, i) => youtubeLive[i] === false)
+
 const status = {
   checkedAt: new Date().toISOString(),
   total: urls.length,
   deadUrls: dead.sort(),
+  httpOnlyUrls: httpOnly.sort(),
+  offlineYoutubeIds: offlineYoutube.sort(),
 }
 
 writeFileSync(
   new URL('../src/lib/streamStatus.json', import.meta.url),
   JSON.stringify(status, null, 2) + '\n',
 )
-console.log(`wrote streamStatus.json - ${dead.length}/${urls.length} dead`)
+console.log(
+  `wrote streamStatus.json - ${dead.length}/${urls.length} dead, ${httpOnly.length} http-only, ` +
+    `${offlineYoutube.length}/${youtubeIds.length} YouTube channels offline`,
+)

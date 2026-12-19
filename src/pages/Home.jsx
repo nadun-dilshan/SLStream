@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Info, Play, X } from 'lucide-react'
-import allChannels, { byIds, allCategories, channelsByCategory, lankaChannels } from '../lib/allChannels'
+import allChannels, { byIds, allCategories, channelsByCategory, lankaChannels, liveCount } from '../lib/allChannels'
 import { useTvStore } from '../store/tvStore'
 import ChannelCard from '../components/ChannelCard'
 import ChannelRow from '../components/ChannelRow'
@@ -11,6 +11,7 @@ import CategoryFilter from '../components/CategoryFilter'
 import Seo from '../components/Seo'
 import { useT } from '../lib/i18n'
 import searchChannels from '../lib/searchChannels'
+import { useChannelFilter } from '../lib/visibility'
 
 // Stable module-level pools - no re-creation on each render
 const safeChannels = allChannels.filter((ch) => !ch.isAdult)
@@ -77,7 +78,9 @@ export default function Home() {
   const currentChannelId = useTvStore((state) => state.currentChannelId)
   const adultEnabled = useTvStore((state) => state.settings.adultContentEnabled)
 
-  const visibleChannels = adultEnabled ? allChannels : safeChannels
+  // Search covers offline channels too (ranked last); rows only show working ones
+  const searchPool = adultEnabled ? allChannels : safeChannels
+  const isVisible = useChannelFilter()
   const reducedMotion = useTvStore((state) => state.settings.reducedMotion)
 
   const lastWatched = useMemo(
@@ -109,15 +112,15 @@ export default function Home() {
   const recentlyWatched = useMemo(() => byIds(recentlyWatchedIds).slice(0, 14), [recentlyWatchedIds])
 
   const filteredChannels = useMemo(
-    () => (query.trim() ? searchChannels(visibleChannels, query) : null),
-    [query, visibleChannels],
+    () => (query.trim() ? searchChannels(searchPool, query) : null),
+    [query, searchPool],
   )
 
   return (
     <>
       <Seo
         title="Watch Live TV Free"
-        description={`Stream ${allChannels.length}+ live TV channels on SLStream - Sri Lankan TV, sports, news, movies, music and more.`}
+        description={`Stream ${liveCount}+ live TV channels on SLStream - Sri Lankan TV, sports, news, movies, music and more.`}
       />
       <div className="space-y-8 tv:space-y-12">
 
@@ -139,7 +142,7 @@ export default function Home() {
                   <span className="text-white/70">{t('heroSubtitle')}</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-sm font-medium text-white/60 sm:text-base tv:text-2xl">
-                  Sri Lankan channels, world news, sports, movies and music - {allChannels.length}+ live channels streaming in HD.
+                  Sri Lankan channels, world news, sports, movies and music - {liveCount}+ live channels streaming in HD.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link
@@ -191,8 +194,7 @@ export default function Home() {
             <ChannelRow title={t('continueWatching')} channels={recentlyWatched} />
             <ChannelRow title={t('myList')} channels={favorites} viewAllTo="/favorites" />
             {rowCategories.map((category) => {
-              const list = channelsByCategory.get(category) ?? []
-              const visible = adultEnabled ? list : list.filter((ch) => !ch.isAdult)
+              const visible = (channelsByCategory.get(category) ?? []).filter(isVisible)
               return (
                 <ChannelRow
                   key={category}
