@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T23:56:47.937Z",
+  "syncedAt": "2026-12-21T00:33:53.361Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -92,14 +92,13 @@
     ],
     "TraceSportStars.fr@HD": [
       "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8",
-      "https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8"
+      "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8"
     ],
     "WION.in@SD": [
       "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
       "https://d7x8z4yuq42qn.cloudfront.net/index_2.m3u8"
     ],
     "beINSPORTSXTRA.us@SD": [
-      "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
       "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
     ]
   }
