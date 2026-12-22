@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T00:35:32.852Z",
+  "checkedAt": "2026-12-22T02:49:16.215Z",
   "total": 402,
   "deadUrls": [
     "http://103.213.31.111/HBOHD/index.m3u8",
@@ -43,6 +43,7 @@
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/samaykolkata.stream/playlist.m3u8",
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/sbin.stream/playlist.m3u8",
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/v2beattv.stream/playlist.m3u8",
+    "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/zoomin.stream/playlist.m3u8",
     "https://bozztv.com/rongo/rongo-DeshTV/index.m3u8",
     "https://bozztv.com/rongo/rongo-DeshTV/tracks-v1a1/mono.m3u8",
     "https://byphdgllyk.gpcdn.net/hls/banglatveurope/index.m3u8",
@@ -60,6 +61,7 @@
     "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoortvnz-samsungnz/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02873-kravemedia-mtrspt1-distrotv/playlist.m3u8",
+    "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8",
     "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus-avc1_2089200=342-mp4a_256000_eng=343.m3u8",
     "https://cdn4.skygo.mn/live/disk1/Discovery_Asia/HLSv3-FTA/Discovery_Asia-avc1_3000000=67-mp4a_256000_eng=12.m3u8",
     "https://cdn4.skygo.mn/live/disk1/THT/HLSv3-FTA/THT.m3u8",
@@ -112,11 +114,11 @@
     "https://mini.allinonereborn.fun/tata.php?id=11610",
     "https://mini.allinonereborn.fun/tata.php?id=11614",
     "https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8",
-    "https://ntd02.akamaized.net/NTD-UK/index.m3u8",
     "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8",
     "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
     "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/bitrate_3.m3u8",
-    "https://stream.asiatvnet.com/1/live/master.m3u8"
+    "https://stream.asiatvnet.com/1/live/master.m3u8",
+    "https://wiselp.wiseplayout.com/9XM/HD1080/HD1080.m3u8"
   ],
   "httpOnlyUrls": [
     "http://103.175.73.12:8080/live/13/13_0.m3u8",
