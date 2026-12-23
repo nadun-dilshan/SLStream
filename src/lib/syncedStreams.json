@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T02:47:34.473Z",
+  "syncedAt": "2026-12-23T01:31:54.655Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -16,8 +16,8 @@
       "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"
     ],
     "ArirangTV.kr@SD": [
-      "https://freem3u.xyz/api/live/play.m3u8?vid=111",
-      "https://dash3.antik.sk/live/test_arirang/playlist.m3u8"
+      "https://dash3.antik.sk/live/test_arirang/playlist.m3u8",
+      "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"
     ],
     "CBSNews247.us@SD": [
       "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8",
@@ -36,7 +36,7 @@
     ],
     "DW.de@English": [
       "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
-      "https://freem3u.xyz/api/live/play.m3u8?vid=109"
+      "https://mumt05.tangotv.in/87NeALx2DWTV/index.m3u8"
     ],
     "EuronewsEnglish.fr@SD": [
       "https://dash4.antik.sk/live/test_euronews/playlist.m3u8",
@@ -46,8 +46,8 @@
       "https://amg01074-fueltv-amg01074c1-firetv-us-3150.playouts.now.amagi.tv/playlist.m3u8"
     ],
     "France24.fr@English": [
-      "https://freem3u.xyz/api/live/play.m3u8?vid=96",
-      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8"
+      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8"
     ],
     "FuboSportsNetwork.us@SD": [
       "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8"
@@ -68,6 +68,7 @@
       "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8"
     ],
     "Pac12Insider.us@SD": [
+      "https://pac12-roku-us.amagi.tv/playlist.m3u8",
       "https://pac12-samsungus.amagi.tv/playlist.m3u8"
     ],
     "REVNAction.us@SD": [
@@ -92,14 +93,13 @@
     ],
     "TraceSportStars.fr@HD": [
       "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8",
-      "https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8"
+      "https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8"
     ],
     "WION.in@SD": [
       "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
       "https://d7x8z4yuq42qn.cloudfront.net/index_2.m3u8"
     ],
     "beINSPORTSXTRA.us@SD": [
-      "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
       "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
     ]
   }
