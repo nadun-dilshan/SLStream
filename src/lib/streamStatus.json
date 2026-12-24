@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T01:33:35.719Z",
+  "checkedAt": "2026-12-24T01:40:19.848Z",
   "total": 402,
   "deadUrls": [
     "http://103.213.31.111/HBOHD/index.m3u8",
@@ -28,6 +28,9 @@
     "https://amg02873-kravemedia-mtrspt1-distrotv-mnsrl.amagi.tv/playlist/amg02873-kravemedia-mtrspt1-distrotv/playlist.m3u8",
     "https://andro.226503.xyz/checklist/androstreamlivebs1.m3u8",
     "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/atnmusic.stream/playlist.m3u8",
+    "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8",
+    "https://app.ncare.live/live-orgin/atnbanglauk-off.stream/playlist.m3u8",
+    "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnbanglauk-off.stream/playlist.m3u8",
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/atnmusic.stream/playlist.m3u8",
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/aurtvpk.stream/playlist.m3u8",
     "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/bo1.stream/playlist.m3u8",
@@ -60,7 +63,6 @@
     "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoortvnz-samsungnz/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02873-kravemedia-mtrspt1-distrotv/playlist.m3u8",
-    "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8",
     "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus-avc1_2089200=342-mp4a_256000_eng=343.m3u8",
     "https://cdn4.skygo.mn/live/disk1/Discovery_Asia/HLSv3-FTA/Discovery_Asia-avc1_3000000=67-mp4a_256000_eng=12.m3u8",
     "https://cdn4.skygo.mn/live/disk1/THT/HLSv3-FTA/THT.m3u8",
@@ -79,6 +81,7 @@
     "https://live.presstv.ir/hls/presstv_5_482/index.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/playlist.m3u8",
+    "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8",
     "https://live20.bozztv.com/akamaissh101/ssh101/imaitv/playlist.m3u8",
     "https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8",
     "https://live20.bozztv.com/giatvplayout7/giatv-208314/tracks-v1a1/mono.ts.m3u8",
@@ -118,8 +121,6 @@
     "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8",
     "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/tracks-v1a1/mono.m3u8",
     "https://stream.asiatvnet.com/1/live/master.m3u8",
-    "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8",
-    "https://thelegitpro.in/pntv/rplusnews24x7/tracks-v1a1/mono.m3u8",
     "https://wiselp.wiseplayout.com/9XM/HD1080/HD1080.m3u8"
   ],
   "httpOnlyUrls": [

@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T01:31:54.655Z",
+  "syncedAt": "2026-12-24T01:38:37.413Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -68,7 +68,6 @@
       "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8"
     ],
     "Pac12Insider.us@SD": [
-      "https://pac12-roku-us.amagi.tv/playlist.m3u8",
       "https://pac12-samsungus.amagi.tv/playlist.m3u8"
     ],
     "REVNAction.us@SD": [
@@ -93,7 +92,7 @@
     ],
     "TraceSportStars.fr@HD": [
       "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8",
-      "https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8"
+      "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8"
     ],
     "WION.in@SD": [
       "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
