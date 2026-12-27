@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T01:27:39.609Z",
+  "syncedAt": "2026-12-27T00:58:24.049Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -18,9 +18,6 @@
     "CBSNews247.us@SD": [
       "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8",
       "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8"
-    ],
-    "CBSNewsMiami.us@SD": [
-      "https://lineup.cbsivideo.com/playout/8796731e-7ce7-4bcf-bb04-41ef5a969c62/master.m3u8"
     ],
     "CricketGold.au@SD": [
       "https://streams2.sofast.tv/scheduler/scheduleMaster/418.m3u8",
@@ -67,6 +64,7 @@
       "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8"
     ],
     "Pac12Insider.us@SD": [
+      "https://pac12-roku-us.amagi.tv/playlist.m3u8",
       "https://pac12-samsungus.amagi.tv/playlist.m3u8"
     ],
     "REVNAction.us@SD": [
