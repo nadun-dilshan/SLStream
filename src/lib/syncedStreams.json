@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T01:27:03.032Z",
+  "syncedAt": "2026-12-29T03:50:24.708Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -52,9 +52,6 @@
       "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8",
       "https://amg01076-lightningintern-gbnewsse-samsungse-q7qjc.amagi.tv/playlist/amg01076-lightningintern-gbnewsse-samsungse/playlist.m3u8"
     ],
-    "ImaiTV.lk@SD": [
-      "https://jalworldiptv.vercel.app/iptv/imaitv/playlist.m3u8"
-    ],
     "NBCNewsNOW.us@SD": [
       "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
       "https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8"
@@ -92,15 +89,14 @@
     ],
     "TraceSportStars.fr@HD": [
       "https://mumbai-edge.smartplaytv.in/TraceSport/index.m3u8",
-      "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8"
+      "https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8"
     ],
     "WION.in@SD": [
       "https://d7x8z4yuq42qn.cloudfront.net/index_1.m3u8",
       "https://d7x8z4yuq42qn.cloudfront.net/index_2.m3u8"
     ],
     "beINSPORTSXTRA.us@SD": [
-      "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
-      "https://bein-xtra-xumo.amagi.tv/playlist.m3u8"
+      "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
     ]
   }
 }
