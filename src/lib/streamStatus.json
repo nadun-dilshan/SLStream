@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T02:02:39.751Z",
+  "checkedAt": "2026-12-31T01:49:53.809Z",
   "total": 402,
   "deadUrls": [
     "http://103.213.31.111/HBOHD/index.m3u8",
@@ -50,7 +50,6 @@
     "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00718-outdoorchannela-outdoortvnz-samsungnz/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8",
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02873-kravemedia-mtrspt1-distrotv/playlist.m3u8",
-    "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8",
     "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus-avc1_2089200=342-mp4a_256000_eng=343.m3u8",
     "https://cdn4.skygo.mn/live/disk1/Discovery_Asia/HLSv3-FTA/Discovery_Asia-avc1_3000000=67-mp4a_256000_eng=12.m3u8",
     "https://cdn4.skygo.mn/live/disk1/THT/HLSv3-FTA/THT.m3u8",
@@ -69,7 +68,6 @@
     "https://live.presstv.ir/hls/presstv_5_482/index.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/playlist.m3u8",
-    "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8",
     "https://live20.bozztv.com/akamaissh101/ssh101/imaitv/playlist.m3u8",
     "https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8",
     "https://live20.bozztv.com/giatvplayout7/giatv-208314/tracks-v1a1/mono.ts.m3u8",
@@ -104,13 +102,14 @@
     "https://mini.allinonereborn.fun/tata.php?id=11614",
     "https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8",
     "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8",
-    "https://padmaonline.duckdns.org:8088/pcv/index.m3u8",
     "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
     "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/bitrate_3.m3u8",
     "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8",
     "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/tracks-v1a1/mono.m3u8",
     "https://stream.asiatvnet.com/1/live/master.m3u8",
-    "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+    "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+    "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8",
+    "https://thelegitpro.in/pntv/rplusnews24x7/tracks-v1a1/mono.m3u8"
   ],
   "httpOnlyUrls": [
     "http://103.175.73.12:8080/live/13/13_0.m3u8",
