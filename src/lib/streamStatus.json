@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T01:49:53.809Z",
+  "checkedAt": "2027-01-01T01:59:57.836Z",
   "total": 402,
   "deadUrls": [
     "http://103.213.31.111/HBOHD/index.m3u8",
@@ -65,6 +65,7 @@
     "https://g4wlkqqwl23a-hls-live.5centscdn.com/NDTVLANKA/1ff5fa54d14c3ff6c6bd3918bbb7db5d.sdp/playlist.m3u8",
     "https://jk3lz8xklw79-hls-live.5centscdn.com/lpl/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8",
     "https://live.cnbcindonesia.com/livecnbc/smil:cnbctv.smil/master.m3u8",
+    "https://live.jayatv.lk/hls/stream.m3u8",
     "https://live.presstv.ir/hls/presstv_5_482/index.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8",
     "https://live.thebosstv.com:30443/dwlive/Somoy-TV/playlist.m3u8",
@@ -103,9 +104,6 @@
     "https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8",
     "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8",
     "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
-    "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/bitrate_3.m3u8",
-    "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8",
-    "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/tracks-v1a1/mono.m3u8",
     "https://stream.asiatvnet.com/1/live/master.m3u8",
     "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
     "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8",
