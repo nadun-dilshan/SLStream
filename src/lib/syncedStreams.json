@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T01:58:38.123Z",
+  "syncedAt": "2027-01-02T02:05:57.829Z",
   "streams": {
     "ABCNews.au@Sydney": [
       "https://c.mjh.nz/abc-news.m3u8"
@@ -52,9 +52,6 @@
       "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8",
       "https://amg01076-lightningintern-gbnewsse-samsungse-q7qjc.amagi.tv/playlist/amg01076-lightningintern-gbnewsse-samsungse/playlist.m3u8"
     ],
-    "ImaiTV.lk@SD": [
-      "https://jalworldiptv.vercel.app/iptv/imaitv/playlist.m3u8"
-    ],
     "NBCNewsNOW.us@SD": [
       "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
       "https://livehub-voidnet.onrender.com/cluster/streamcore/us/NBC_REDIS.m3u8"
@@ -63,11 +60,13 @@
       "https://d1m1xk35ma8qfl.cloudfront.net/master.m3u8",
       "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8"
     ],
+    "NDTVLANKA.lk@SD": [
+      "https://bk7l2699yx53-hls-live.5centscdn.com/Mainstream/d9ff71ddc33cff89ee9f68c602688427.sdp/playlist.m3u8"
+    ],
     "PGATour.us@SD": [
       "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8"
     ],
     "Pac12Insider.us@SD": [
-      "https://pac12-roku-us.amagi.tv/playlist.m3u8",
       "https://pac12-samsungus.amagi.tv/playlist.m3u8"
     ],
     "REVNAction.us@SD": [
